@@ -104,3 +104,31 @@ directory, contains global configuration options for the swupdate demo.
 It will be included automatically by the `tegrademo` distro
 configuration if the `meta-swupdate` layer is in your BitBake
 layer configuration.
+
+# Upgrade Considerations
+
+If upgrading from a release which used this example and was built before
+[this PR supporting TEGRA_MINIMAL_BOOT](https://github.com/OE4T/tegra-demo-distro/pull/399)
+make special note of the [Capsule Update Upgrade Considerations](https://oe4t.github.io/master/UEFI-Capsule-Update.html#upgrade-considerations).
+You will likely need to set `TEGRA_UEFI_SYSTEM_IMAGE_TYPE_GUID` if moving
+to the TEGRA_MINIMAL_BOOT default setup with that PR, for instance by
+enabling the fragment described below.
+
+The [`tegrademo/tegra-uefi-guids-backwards-compatible`](../../conf/fragments/tegra-uefi-guids-backwards-compatible.conf) configuration
+fragment implements option 1 ("use the same image type GUID") from those
+upgrade considerations.
+
+To enable the fragment in a build directory:
+
+```
+bitbake-config-build enable-fragment tegrademo/tegra-uefi-guids-backwards-compatible
+```
+
+If you use kas, add it to `OE_FRAGMENTS` with a `local_conf_header` entry
+in your kas configuration:
+
+```yaml
+local_conf_header:
+  tegra-uefi-guids-backwards-compatible: |
+    OE_FRAGMENTS += "tegrademo/tegra-uefi-guids-backwards-compatible"
+```
