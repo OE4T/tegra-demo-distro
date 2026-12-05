@@ -10,7 +10,7 @@ SRC_URI = "\
 
 inherit swupdate image_types_tegra
 
-require dynamic-layers/meta-swupdate/recipes-support/swupdate/tegra-swupdate.inc
+require dynamic-recipes/meta-swupdate/recipes-support/swupdate/tegra-swupdate.inc
 
 ROOTFS_DEVICE_PATH ?= "/dev/disk/by-partlabel"
 

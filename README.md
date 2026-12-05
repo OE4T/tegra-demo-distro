@@ -87,7 +87,7 @@ demo applications.
 
 A [swupdate](https://sbabic.github.io/swupdate/) demo image is also available which supports
 A/B rootfs updates to any of the supported images.  For details refer to
-[layers/meta-tegrademo/dynamic-layers/meta-swupdate/README.md](layers/meta-tegrademo/dynamic-layers/meta-swupdate/README.md).
+[layers/meta-tegrademo/dynamic-recipes/meta-swupdate/README.md](layers/meta-tegrademo/dynamic-recipes/meta-swupdate/README.md).
 
 # Contributing
 
