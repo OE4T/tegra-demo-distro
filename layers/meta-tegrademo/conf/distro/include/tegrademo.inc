@@ -55,4 +55,4 @@ USE_REDUNDANT_FLASH_LAYOUT_DEFAULT ?= "1"
 DOCKER_OCI_RUNTIMES ?= '{"nvidia":{"args":[],"path":"nvidia-container-runtime"}}'
 DOCKER_DEFAULT_RUNTIME ?= "nvidia"
 
-require ${@'dynamic-layers/meta-swupdate/conf/distro/include/tegra-swupdate.inc' if 'swupdate' in d.getVar('BBFILE_COLLECTIONS').split() else ''}
+require ${@'dynamic-recipes/meta-swupdate/conf/distro/include/tegra-swupdate.inc' if d.getVar('LAYERDIR_meta-swupdate') else ''}
