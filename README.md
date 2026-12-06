@@ -11,7 +11,7 @@ Metadata layers are brought in as git submodules:
 | --------------------- | ------------------------|---------------------------------------------------- |
 | bitbake               | wrynose                 | bitbake tool                                        |
 | openembedded-core     | wrynose                 | OE-Core                                             |
-| meta-tegra            | wrynose                 | L4T BSP layer - L4T R39.2.0/JetPack 7.2             |
+| meta-tegra            | wrynose                 | L4T BSP layer - L4T R39.2.2/JetPack 7.2.2           |
 | meta-tegra-community  | wrynose                 | OE4T layer with additions from the community        |
 | meta-openembedded     | wrynose                 | OpenEmbedded layers                                 |
 | meta-virtualization   | wrynose                 | Virtualization layer for docker support             |
