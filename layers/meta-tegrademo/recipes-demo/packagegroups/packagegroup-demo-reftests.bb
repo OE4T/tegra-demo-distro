@@ -6,6 +6,7 @@ inherit packagegroup
 
 RDEPENDS:${PN} = " \
     iperf3 \
+    xdp-tools \
     lmbench \
     perf \
     rt-tests \
