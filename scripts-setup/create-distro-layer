@@ -71,6 +71,9 @@ if [ -d layers/meta-tegrademo ]; then
 
     # Adjust the data in conf/distro/include
     cat ${LAYER_DIR}/conf/distro/include/tegrademo.inc > ${LAYER_DIR}/conf/distro/include/${DISTRO_NAME}.inc
+    # Point the updater at this layer's templates.
+    printf '\nTD_DISTRO_LAYERDIR = "${LAYERDIR_tegrademo}"\n' \
+        >> "${LAYER_DIR}/conf/distro/include/${DISTRO_NAME}.inc"
     rm -rf ${LAYER_DIR}/conf/distro/include/tegrademo.inc
 
     # Change Layer attributes from tegrademo
