@@ -2,7 +2,7 @@ require demo-image-common.inc
 
 inherit features_check
 
-REQUIRED_DISTRO_FEATURES = "opengl wayland wifi x11 vulkan virtualization overlayfs pulseaudio"
+REQUIRED_DISTRO_FEATURES = "opengl wayland wifi x11 vulkan virtualization overlayfs pipewire"
 
 IMAGE_FEATURES += "hwcodecs x11-base x11-sato container-registry"
 
