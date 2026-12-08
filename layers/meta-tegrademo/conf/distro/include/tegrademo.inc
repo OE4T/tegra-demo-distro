@@ -15,7 +15,7 @@ TARGET_VENDOR = "-oe4t"
 # Increment version number (and the corresponding
 # setting int the template bblayers.conf.sample file)
 # each time the layer settings are changed.
-REQUIRED_TD_BBLAYERS_CONF_VERSION = "${DISTRO}-8"
+REQUIRED_TD_BBLAYERS_CONF_VERSION = "${DISTRO}-9"
 
 LOCALCONF_VERSION = "2"
 
@@ -27,6 +27,17 @@ BB_HASHSERVE ??= "auto"
 
 TD_DEFAULT_DISTRO_FEATURES = "pam virtualization"
 DISTRO_FEATURES ?= "${TD_DEFAULT_DISTRO_FEATURES}"
+
+# Load meta-virtualization's package-version and container-profile defaults.
+INHERIT += "meta-virt-cfg"
+
+# The demo distros configure their own features and image recipes.
+LAYER_FRAGMENTS_OPTED_OUT += " \
+    meta-virtualization/meta-virt-host \
+    meta-virtualization/xen-host \
+    meta-virtualization/vxn-host \
+    meta-virtualization/kvm-host \
+"
 
 TEGRA_DEFAULT_KERNEL ?= "linux-yocto"
 PREFERRED_PROVIDER_virtual/kernel:tegra = "${TEGRA_DEFAULT_KERNEL}"
