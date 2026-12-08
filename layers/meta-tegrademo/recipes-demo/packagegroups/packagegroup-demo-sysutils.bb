@@ -69,8 +69,8 @@ RDEPENDS:${PN} += " \
     usleep \
 "
 
-# Audio: PulseAudio daemon, pactl and other control utilities, full ALSA utils suite
-RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'pulseaudio', 'pulseaudio-server pulseaudio-misc pulseaudio-pactl', '', d)}"
+# Audio: PipeWire (with its PulseAudio compatibility server), wireplumber and pipewire tools, full ALSA utils suite
+RDEPENDS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'pipewire', 'pipewire pipewire-pulse pipewire-tools wireplumber', '', d)}"
 RDEPENDS:${PN} += "alsa-utils"
 
 # RT kernel tools (chrt and taskset come from util-linux above)
