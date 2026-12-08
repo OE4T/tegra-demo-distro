@@ -1,4 +1,5 @@
 TD_BBLAYERS_CONF_VERSION ??= "unset-0"
+TD_DISTRO_LAYERDIR ?= "${LAYERDIR_tegrademo}"
 
 
 python tegra_distro_update_bblayersconf() {
