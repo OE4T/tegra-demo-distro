@@ -16,13 +16,13 @@ python tegra_distro_update_bblayersconf() {
     if not distro_layerdir:
         raise NotImplementedError("TD_DISTRO_LAYERDIR must be set to locate the bblayers template config")
 
-    root = d.getVar("COREBASE")
+    root = os.path.dirname(distro_layerdir)
 
     # On any mismatch, just use the template
-    newconf = sanity_conf_read(os.path.join(distro_layerdir, 'conf',
+    newconf = oe.sanity.sanity_conf_read(os.path.join(distro_layerdir, 'conf',
                                             'templates/{}'.format(d.getVar('DISTRO')),
                                             'bblayers.conf.sample'))
-    with open(bblayers_conf_file(d), "w") as f:
+    with open(oe.sanity.bblayers_conf_file(d), "w") as f:
         f.write(''.join([line.replace('##OEROOT##', root).replace('##COREBASE##', root) for line in newconf]))
     bb.note("Your conf/bblayers.conf has been automatically updated.")
     return
