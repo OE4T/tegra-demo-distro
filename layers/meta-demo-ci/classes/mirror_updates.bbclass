@@ -90,7 +90,7 @@ python sstate_mirror_update() {
     except ImportError:
         pass
 
-    if d.getVar('SSTATE_SKIP_CREATION') == '1':
+    if bb.utils.to_boolean(d.getVar('SSTATE_SKIP_CREATION')):
         return
 
     mirror = urllib.parse.urlparse(d.getVar("SSTATE_MIRROR_URL"))
